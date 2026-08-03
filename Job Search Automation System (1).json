@@ -9,13 +9,13 @@
         -3200,
         -480
       ],
-      "id": "27bd16ec-1834-49d9-b9f7-c0216bd085ba",
+      "id": "27bd16ec-183------------",
       "name": "When clicking ‘Execute workflow’"
     },
     {
       "parameters": {
         "operation": "get",
-        "documentURL": "https://docs.google.com/document/d/1y0NrGwCJSrOo1_ubYg_4RTaripDKSnHAv7Eqc3VQB6E/edit?tab=t.0"
+        "documentURL": "https://docs.google.com/document/d/-------------------------------------------0"
       },
       "type": "n8n-nodes-base.googleDocs",
       "typeVersion": 2,
@@ -23,11 +23,11 @@
         -2976,
         -480
       ],
-      "id": "9efd9572-18c8-4b09-9594-66ba865a2e02",
+      "id": "9efd9572-18c8-4b09------------",
       "name": "Get a document",
       "credentials": {
         "googleDocsOAuth2Api": {
-          "id": "vp3Cj0n0LQfSqaTG",
+          "id": "vp3Cj0n0----G",
           "name": "Google Docs account"
         }
       }
@@ -37,12 +37,12 @@
         "operation": "Run actor and get dataset",
         "actorId": {
           "__rl": true,
-          "value": "hKByXkMQaC5Qt9UMN",
+          "value": "hKByXk-------",
           "mode": "list",
           "cachedResultName": "Linkedin Jobs Scraper (curious_coder/linkedin-jobs-scraper)",
-          "cachedResultUrl": "https://console.apify.com/actors/hKByXkMQaC5Qt9UMN/input"
+          "cachedResultUrl": "https://console.apify.com/actors/hK-------------t"
         },
-        "customBody": "{\n    \"count\": 20,\n    \"scrapeCompany\": true,\n    \"splitByLocation\": false,\n    \"urls\": [\n        \"https://www.linkedin.com/jobs/search/?currentJobId=4436711303&f_E=1%2C2&f_TPR=r604800&f_WT=2&keywords=AI%20Automations%20Engineer&origin=JOB_SEARCH_PAGE_LOCATION_SUGGESTION&refresh=true&sortBy=R\"\n    ],\n    \"useIncognitoMode\": false\n}",
+        "customBody": "{\n    \"count\": 20,\n    \"scrapeCompany\": true,\n    \"splitByLocation\": false,\n    \"urls\": [\n        \"https://www.linkedin.com/jobs/search/?currentJo--------------------------ngineer&origin=JOB_SEARCH_PAGE_LOCATION_SUGGESTION&refresh=true&sortBy=R\"\n    ],\n    \"useIncognitoMode\": false\n}",
         "timeout": {}
       },
       "type": "@apify/n8n-nodes-apify.apify",
@@ -51,12 +51,11 @@
         -2528,
         -480
       ],
-      "id": "7e202e9e-8d1f-4017-aa40-829bd98602cf",
+      "id": "7e202e9e-8d1f-4017-a------------cf",
       "name": "Run an Actor and get dataset",
       "credentials": {
         "apifyApi": {
-          "id": "op0F8QHKfqj8smkC",
-          "name": "Apify account 2"
+          
         }
       }
     },
@@ -71,7 +70,7 @@
           },
           "conditions": [
             {
-              "id": "29da927b-30dc-4ce6-80e9-5c84fe74795a",
+              "id": "29da927b-30dc-4------------a",
               "leftValue": "={{$json.isGoodFit}}",
               "rightValue": 65,
               "operator": {
@@ -91,7 +90,7 @@
         -1504,
         -624
       ],
-      "id": "aa368873-c188-4a18-9748-250ab9033f3a",
+      "id": "aa368873-c188-4a18-9-----------a",
       "name": "If"
     },
     {
@@ -99,9 +98,9 @@
         "assignments": {
           "assignments": [
             {
-              "id": "6f3aa0ea-8c4b-41e4-9c83-7b380ec09e08",
+              "id": "6f3aa0ea-8c4b-41e4---------------8",
               "name": "Job Search URL",
-              "value": "https://www.linkedin.com/jobs/search-results/?currentJobId=4444296731&keywords=AI%20Automation%20Engineer&origin=JOB_SEARCH_PAGE_LOCATION_AUTOCOMPLETE&referralSearchId=8YOTaWXPlDTa53SynC%2BwLQ%3D%3D&geoId=91000013&f_TPR=r604800&f_SAL=f_SA_id_225001%3A272001%24f_SA_id_227001%3A276001%24f_SA_id_226001%3A273001%2C274001%2C275001%2C272015",
+              "value": "https://www.linkedin.com/jobs/search-results/?currentJobId=4444296731&keywords=AI%20Automation%20Engin----------------------------5",
               "type": "string"
             }
           ]
@@ -114,7 +113,7 @@
         -2752,
         -480
       ],
-      "id": "9b18d8a5-084b-46c5-ac5b-1352dfc8ff97",
+      "id": "9b18d8a5-084b-46c5-------7",
       "name": "Edit Fields1"
     },
     {
@@ -141,12 +140,11 @@
         -2080,
         -624
       ],
-      "id": "1701e61b-5791-48ad-84ba-da92061e3547",
+      "id": "1701e61b-5791-48ad-8------7",
       "name": "Check Resume Relevance",
       "credentials": {
         "ollamaApi": {
-          "id": "zaWwuOpfrfAPg0Ls",
-          "name": "Ollama account"
+         
         }
       }
     },
@@ -160,7 +158,7 @@
         -1728,
         -624
       ],
-      "id": "8b0dce20-ad90-4b2c-88e4-07295f3b08df",
+      "id": "8b0dce20-ad90-4b2c--------8df",
       "name": "Code in JavaScript"
     },
     {
@@ -176,7 +174,7 @@
         -2304,
         -480
       ],
-      "id": "a23ead67-6f87-46b2-a8b8-88dd288625a4",
+      "id": "a23ead67-6f87-46--------a4",
       "name": "Loop Over Items",
       "alwaysOutputData": false
     },
@@ -185,17 +183,17 @@
         "operation": "appendOrUpdate",
         "documentId": {
           "__rl": true,
-          "value": "1ktg8MyRh8DS3qBBfHkDdXNiZCYKu3aMotHQ8SOBnxis",
+          "value": "1ktg8MyRh8----------------s",
           "mode": "list",
           "cachedResultName": "Job Tracker",
-          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1ktg8MyRh8DS3qBBfHkDdXNiZCYKu3aMotHQ8SOBnxis/edit?usp=drivesdk"
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1k----------------"
         },
         "sheetName": {
           "__rl": true,
           "value": "gid=0",
           "mode": "list",
           "cachedResultName": "tracker",
-          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1ktg8MyRh8DS3qBBfHkDdXNiZCYKu3aMotHQ8SOBnxis/edit#gid=0"
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1ktg------------d=0"
         },
         "columns": {
           "mappingMode": "defineBelow",
@@ -338,12 +336,11 @@
         -1280,
         -552
       ],
-      "id": "ebb931e4-a116-48f3-9e77-dce04c017344",
+      "id": "ebb931e4-a116-48f3------------",
       "name": "Append or update row in sheet",
       "credentials": {
         "googleSheetsOAuth2Api": {
-          "id": "9ow2WJi5eWjJIYVu",
-          "name": "Google Sheets account"
+         
         }
       }
     }
@@ -463,11 +460,11 @@
     "executionOrder": "v1",
     "binaryMode": "separate"
   },
-  "versionId": "c0fda682-ac3d-4926-bd2c-497c67f1b625",
+  "versionId": "c0fda682-ac3d-49--------5",
   "meta": {
     "templateCredsSetupCompleted": true,
-    "instanceId": "45cfcca183e6c8929d591a5125441d6e9830c8b39ae14ceea377e54e6361f741"
+    "instanceId": "45cfcca183e6c8929d59--------------"
   },
-  "id": "CDqHkFLNcAkSTHRK",
+  "id": "CDqHkF--------K",
   "tags": []
 }
