@@ -1,0 +1,473 @@
+{
+  "name": "Job Search Automation System",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -3200,
+        -480
+      ],
+      "id": "27bd16ec-1834-49d9-b9f7-c0216bd085ba",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "operation": "get",
+        "documentURL": "https://docs.google.com/document/d/1y0NrGwCJSrOo1_ubYg_4RTaripDKSnHAv7Eqc3VQB6E/edit?tab=t.0"
+      },
+      "type": "n8n-nodes-base.googleDocs",
+      "typeVersion": 2,
+      "position": [
+        -2976,
+        -480
+      ],
+      "id": "9efd9572-18c8-4b09-9594-66ba865a2e02",
+      "name": "Get a document",
+      "credentials": {
+        "googleDocsOAuth2Api": {
+          "id": "vp3Cj0n0LQfSqaTG",
+          "name": "Google Docs account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "Run actor and get dataset",
+        "actorId": {
+          "__rl": true,
+          "value": "hKByXkMQaC5Qt9UMN",
+          "mode": "list",
+          "cachedResultName": "Linkedin Jobs Scraper (curious_coder/linkedin-jobs-scraper)",
+          "cachedResultUrl": "https://console.apify.com/actors/hKByXkMQaC5Qt9UMN/input"
+        },
+        "customBody": "{\n    \"count\": 20,\n    \"scrapeCompany\": true,\n    \"splitByLocation\": false,\n    \"urls\": [\n        \"https://www.linkedin.com/jobs/search/?currentJobId=4436711303&f_E=1%2C2&f_TPR=r604800&f_WT=2&keywords=AI%20Automations%20Engineer&origin=JOB_SEARCH_PAGE_LOCATION_SUGGESTION&refresh=true&sortBy=R\"\n    ],\n    \"useIncognitoMode\": false\n}",
+        "timeout": {}
+      },
+      "type": "@apify/n8n-nodes-apify.apify",
+      "typeVersion": 1,
+      "position": [
+        -2528,
+        -480
+      ],
+      "id": "7e202e9e-8d1f-4017-aa40-829bd98602cf",
+      "name": "Run an Actor and get dataset",
+      "credentials": {
+        "apifyApi": {
+          "id": "op0F8QHKfqj8smkC",
+          "name": "Apify account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "29da927b-30dc-4ce6-80e9-5c84fe74795a",
+              "leftValue": "={{$json.isGoodFit}}",
+              "rightValue": 65,
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        -1504,
+        -624
+      ],
+      "id": "aa368873-c188-4a18-9748-250ab9033f3a",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "6f3aa0ea-8c4b-41e4-9c83-7b380ec09e08",
+              "name": "Job Search URL",
+              "value": "https://www.linkedin.com/jobs/search-results/?currentJobId=4444296731&keywords=AI%20Automation%20Engineer&origin=JOB_SEARCH_PAGE_LOCATION_AUTOCOMPLETE&referralSearchId=8YOTaWXPlDTa53SynC%2BwLQ%3D%3D&geoId=91000013&f_TPR=r604800&f_SAL=f_SA_id_225001%3A272001%24f_SA_id_227001%3A276001%24f_SA_id_226001%3A273001%2C274001%2C275001%2C272015",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -2752,
+        -480
+      ],
+      "id": "9b18d8a5-084b-46c5-ac5b-1352dfc8ff97",
+      "name": "Edit Fields1"
+    },
+    {
+      "parameters": {
+        "modelId": {
+          "__rl": true,
+          "value": "gemma3:4b",
+          "mode": "list",
+          "cachedResultName": "gemma3:4b"
+        },
+        "messages": {
+          "values": [
+            {
+              "content": "=You are an expert AI Recruitment Assistant.\n\nAnalyze the candidate's resume against the job description.\n\nRules:\n- Compare skills, experience, education, and projects.\n- Do not assume missing qualifications.\n- If the candidate matches 65% or more of the required qualifications, set isGoodFit to true.\n- Return ONLY valid JSON.\n- No markdown.\n- No code fences.\n- No extra text.\n\nResume:\n{{ $('Get a document').item.json.content }}\n\nJob Description:\n{{ $json.descriptionText }}\n\nReturn exactly this JSON structure:\n\n{\n  \"isGoodFit\": true,\n  \"matchScore\": 70,\n  \"reason\": \"Short reason in less than 25 words.\"\n}",
+              "role": "assistant"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.ollama",
+      "typeVersion": 1,
+      "position": [
+        -2080,
+        -624
+      ],
+      "id": "1701e61b-5791-48ad-84ba-da92061e3547",
+      "name": "Check Resume Relevance",
+      "credentials": {
+        "ollamaApi": {
+          "id": "zaWwuOpfrfAPg0Ls",
+          "name": "Ollama account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// Process all incoming items safely\nreturn $input.all().map(item => {\n  const content = item.json.content || \"\";\n  \n  // Clean markdown block wrappers\n  const cleaned = content\n    .replace(/```json/gi, \"\")\n    .replace(/```/g, \"\")\n    .trim();\n\n  // Guard against empty string\n  if (!cleaned) {\n    return {\n      json: {\n        error: true,\n        message: \"Input content was empty\"\n      }\n    };\n  }\n\n  try {\n    // Attempt standard parse\n    const parsed = JSON.parse(cleaned);\n    return { json: parsed };\n  } catch (err) {\n    // Fallback: If JSON was cut off or slightly malformed, extract what's inside { ... }\n    const match = cleaned.match(/\\{[\\s\\S]*\\}/);\n    if (match) {\n      try {\n        return { json: JSON.parse(match[0]) };\n      } catch (innerErr) {\n        // Handle unresolvable JSON safely without breaking execution\n        return {\n          json: {\n            error: true,\n            rawContent: content,\n            message: \"Failed to parse malformed JSON\"\n          }\n        };\n      }\n    }\n\n    return {\n      json: {\n        error: true,\n        rawContent: content,\n        message: \"No valid JSON structure found\"\n      }\n    };\n  }\n});"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -1728,
+        -624
+      ],
+      "id": "8b0dce20-ad90-4b2c-88e4-07295f3b08df",
+      "name": "Code in JavaScript"
+    },
+    {
+      "parameters": {
+        "batchSize": "=1",
+        "options": {
+          "reset": false
+        }
+      },
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [
+        -2304,
+        -480
+      ],
+      "id": "a23ead67-6f87-46b2-a8b8-88dd288625a4",
+      "name": "Loop Over Items",
+      "alwaysOutputData": false
+    },
+    {
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "value": "1ktg8MyRh8DS3qBBfHkDdXNiZCYKu3aMotHQ8SOBnxis",
+          "mode": "list",
+          "cachedResultName": "Job Tracker",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1ktg8MyRh8DS3qBBfHkDdXNiZCYKu3aMotHQ8SOBnxis/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "tracker",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1ktg8MyRh8DS3qBBfHkDdXNiZCYKu3aMotHQ8SOBnxis/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Company Name": "={{ $('Run an Actor and get dataset').item.json.companyName }}",
+            "Job post link": "={{ $('Run an Actor and get dataset').item.json.link }}",
+            "Job Title": "={{ $('Run an Actor and get dataset').item.json.title }}",
+            "Description": "={{ $('Run an Actor and get dataset').item.json.descriptionText }}",
+            "Salary": "={{ $('Run an Actor and get dataset').item.json.salary }}",
+            "No of Applicants": "={{ $('Run an Actor and get dataset').item.json.applicantsCount }}",
+            "Company Website": "={{ $('Run an Actor and get dataset').item.json.companyWebsite }}",
+            "Location": "={{ $('Run an Actor and get dataset').item.json.location }}",
+            "Application URL": "={{ $('Run an Actor and get dataset').item.json.link }}",
+            "Date Posted": "={{ $('Run an Actor and get dataset').item.json.postedAt }}",
+            "Seniority level": "={{ $('Run an Actor and get dataset').item.json.seniorityLevel }}"
+          },
+          "matchingColumns": [
+            "Job post link"
+          ],
+          "schema": [
+            {
+              "id": "Date Posted",
+              "displayName": "Date Posted",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Job post link",
+              "displayName": "Job post link",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Job Title",
+              "displayName": "Job Title",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Seniority level",
+              "displayName": "Seniority level",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Company Name",
+              "displayName": "Company Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Company Website",
+              "displayName": "Company Website",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Salary",
+              "displayName": "Salary",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Description",
+              "displayName": "Description",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "No of Applicants",
+              "displayName": "No of Applicants",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Application URL",
+              "displayName": "Application URL",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Location",
+              "displayName": "Location",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -1280,
+        -552
+      ],
+      "id": "ebb931e4-a116-48f3-9e77-dce04c017344",
+      "name": "Append or update row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "9ow2WJi5eWjJIYVu",
+          "name": "Google Sheets account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Get a document",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run an Actor and get dataset": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Append or update row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get a document": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields1": {
+      "main": [
+        [
+          {
+            "node": "Run an Actor and get dataset",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check Resume Relevance": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Loop Over Items": {
+      "main": [
+        [],
+        [
+          {
+            "node": "Check Resume Relevance",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append or update row in sheet": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "c0fda682-ac3d-4926-bd2c-497c67f1b625",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "45cfcca183e6c8929d591a5125441d6e9830c8b39ae14ceea377e54e6361f741"
+  },
+  "id": "CDqHkFLNcAkSTHRK",
+  "tags": []
+}
